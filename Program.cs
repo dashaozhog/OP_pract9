@@ -89,10 +89,19 @@ namespace Pract9;
 
 class PhoneBook
 {
-    string Path {  get; set; }
+    public string Path { get; private set; }
     public PhoneBook(string path)
     {
         Path = path;
+
+        if ( !File.Exists(path)) {
+            using (StreamWriter sw = new StreamWriter(path, true)) {
+                sw.Write("NAME | NUMBER");
+            } }
+
+        
+        
+
     }
 }
 
