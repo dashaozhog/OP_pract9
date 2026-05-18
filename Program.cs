@@ -41,48 +41,58 @@ namespace Pract9;
 //4. Записує у новий файл report.txt звіт із загальною вартістю.
 
 
-class Program
-{
-    static void Main(string[] args)
-    {
-        string path = "data.csv";
-        int overallPrice = 0;
+//class Program
+//{
+//    static void Main(string[] args)
+//    {
+//        string path = "data.csv";
+//        int overallPrice = 0;
 
 
-        using (StreamReader reader = new StreamReader(path))
-        {
-            string line;
-            int linenumber = 1;
-            while (true)
-            {if (linenumber == 1)
-                {
-                    reader.ReadLine();
-                    linenumber += 1;
-                }
-                else
-                {
-                    while ((line = reader.ReadLine()) != null)
-                    {
-                        string[] parts = line.Split(",");
-                        Console.WriteLine(parts);
-                        overallPrice += int.Parse(parts[1]) * int.Parse(parts[2]);
-                    }
-                    break;
-                }
-            }
+//        using (StreamReader reader = new StreamReader(path))
+//        {
+//            string line;
+//            int linenumber = 1;
+//            while (true)
+//            {if (linenumber == 1)
+//                {
+//                    reader.ReadLine();
+//                    linenumber += 1;
+//                }
+//                else
+//                {
+//                    while ((line = reader.ReadLine()) != null)
+//                    {
+//                        string[] parts = line.Split(",");
+//                        Console.WriteLine(parts);
+//                        overallPrice += int.Parse(parts[1]) * int.Parse(parts[2]);
+//                    }
+//                    break;
+//                }
+//            }
             
-        }
-        string writePath = "report.txt";
-        using (StreamWriter writer = new StreamWriter(writePath, false))
-        {
-            writer.WriteLine("All products price: "+overallPrice);
-        }
-        Console.WriteLine(overallPrice);
-    }
-}
+//        }
+//        string writePath = "report.txt";
+//        using (StreamWriter writer = new StreamWriter(writePath, false))
+//        {
+//            writer.WriteLine("All products price: "+overallPrice);
+//        }
+//        Console.WriteLine(overallPrice);
+//    }
+//}
 
 
 //Завдання 3. Індивідуальне завдання
 
 //Реалізувати просту телефонну книгу на файлах. Програма має дозволяти додавати новий
 //контакт (Ім'я;Телефон) у файл та шукати телефон за ім'ям.
+
+class PhoneBook
+{
+    string Path {  get; set; }
+    public PhoneBook(string path)
+    {
+        Path = path;
+    }
+}
+
