@@ -7,6 +7,8 @@
 
 using System;
 using System.IO;
+using System.Reflection;
+using System.Reflection.PortableExecutable;
 namespace Pract9;
 
 //class Program
@@ -14,14 +16,15 @@ namespace Pract9;
 //    static void Main(string[] args)
 //    {
 //        string path = "app.log";
-//        File.WriteAllText(path,$"[{DateTime.Now}] User logged in \n");
+//        File.AppendAllText(path, $"[{DateTime.Now}] User logged in \n");
 //        Console.WriteLine("Enter log message(EXIT to exit)");
 //        string message = Console.ReadLine();
 //        File.AppendAllText(path, $"[{DateTime.Now}] {message} \n");
-//        while (message!="EXIT"){
+//        while (message != "EXIT")
+//        {
 
-//             message = Console.ReadLine();
-//             File.AppendAllText(path, $"[{DateTime.Now}] {message} \n");
+//            message = Console.ReadLine();
+//            File.AppendAllText(path, $"[{DateTime.Now}] {message} \n");
 //        }
 //        Console.WriteLine("Logging ended");
 //    }
@@ -54,7 +57,8 @@ namespace Pract9;
 //            string line;
 //            int linenumber = 1;
 //            while (true)
-//            {if (linenumber == 1)
+//            {
+//                if (linenumber == 1)
 //                {
 //                    reader.ReadLine();
 //                    linenumber += 1;
@@ -70,12 +74,12 @@ namespace Pract9;
 //                    break;
 //                }
 //            }
-            
+
 //        }
 //        string writePath = "report.txt";
 //        using (StreamWriter writer = new StreamWriter(writePath, false))
 //        {
-//            writer.WriteLine("All products price: "+overallPrice);
+//            writer.WriteLine("All products price: " + overallPrice);
 //        }
 //        Console.WriteLine(overallPrice);
 //    }
@@ -90,18 +94,104 @@ namespace Pract9;
 class PhoneBook
 {
     public string Path { get; private set; }
+    
     public PhoneBook(string path)
     {
         Path = path;
-
-        if ( !File.Exists(path)) {
-            using (StreamWriter sw = new StreamWriter(path, true)) {
-                sw.Write("NAME | NUMBER");
-            } }
-
+        createFile();
         
-        
+    }
+    public PhoneBook()
+    {
+        Path = "data.txt";
+        createFile();
+    }
 
+    private int lastIndex()
+    {
+        int index = 0;
+        using (StreamReader sw = new StreamReader(Path)) {
+            string line = sw.ReadLine();
+            
+
+            while (line != null) {
+                line = sw.ReadLine();
+                index += 1;
+            } 
+        }
+        return index;    
+    }
+
+    public void createFile()
+    {
+        if (!File.Exists(Path) || new FileInfo(Path).Length == 0)
+        {
+            using (StreamWriter sw = new StreamWriter(Path))
+            {
+                sw.WriteLine("INDEX | NAME | NUMBER");
+            }
+        }
+
+    }
+
+    public void addContact(string name, string number)
+    {
+        int nextIndex = lastIndex(); 
+        using (StreamWriter sw = new StreamWriter(Path, true))
+        {
+            sw.WriteLine($"{nextIndex} | {name} | {number}");
+            nextIndex += 1;
+        }
+    }
+
+    public string searchContact(string search)
+    {
+        using (StreamReader sr = new StreamReader(Path))
+        {
+            string line = sr.ReadLine();
+            while (line!=null)
+            {
+                if (line.Contains(search))
+                {
+                    string number = line.Split(" | ")[2];
+                    return number;
+                    break;
+                }
+                else
+                {
+                    line = sr.ReadLine();
+                }
+
+            }
+            return "Contact not found";   
+        }
+    }
+
+    public void DisplayContacts()
+    {
+        using (StreamReader sr = new StreamReader(Path))
+        {
+            string line;
+            while ((line = sr.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
     }
 }
 
+class Program
+{
+    public static void Main(string[] args)
+    {
+        PhoneBook ph1 = new PhoneBook();
+        //ph1.addContact("Churka", "+380793849434");
+        //ph1.addContact("Hifnf eifj", "+3803758974453");
+        //ph1.addContact("Vitya shufer", "+38053809285");
+
+        Console.WriteLine(ph1.searchContact("Cumilla"));
+
+        ph1.DisplayContacts();
+
+    }
+}
